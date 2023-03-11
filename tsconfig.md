@@ -5,3 +5,28 @@
 - loader를 자동적으로 넘겨주는 옵션인 "ts-node": {
     "esm": true
   }를 설정에 추가하여 해결..를 사용하여 해결
+
+## 2. ts-node로 index.ts를 실행 시 cannot find module
+![image](https://user-images.githubusercontent.com/97277365/224481525-19b640eb-c607-4a07-aebf-7b42bb1aeec5.png)
+- import문에서 가져오고자 하는 파일의 확장자로 js 를 때면 오류 발생
+
+<br />
+
+=> 
+```
+npm install --save-dev @tsconfig/node-lts-strictest-esm
+yarn add --dev @tsconfig/node-lts-strictest-esm
+```
+- tsconfig설정된 파일을 받아서 tsconfig에 추가,
+- package.json에서 type:module 삭제
+
+<br />
+
+=> 빌드한 후, dist/index.js 실행 시 import 사용 불가
+- 다시 package.json에서 type:module 추가
+=> 1번 오류 발생 
+- ts-node-esm 으로 실행 해결!
+![image](https://user-images.githubusercontent.com/97277365/224482787-ce00cd42-1455-4375-b4fe-b685e757a739.png)
+
+
+
