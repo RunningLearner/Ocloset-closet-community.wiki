@@ -32,6 +32,7 @@ yarn add --dev @tsconfig/node-lts-strictest-esm
 
 - tsconfig를 받아서 사용하니 추가적인 설정하는데 어려움 발생
 - npm rm 후 필요한 내용 따로 작성
+
 ![image](https://user-images.githubusercontent.com/97277365/224482941-5449b779-62c9-44f7-8f7e-e2b970feca79.png)
 
 
