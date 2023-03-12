@@ -35,4 +35,21 @@ yarn add --dev @tsconfig/node-lts-strictest-esm
 
 ![image](https://user-images.githubusercontent.com/97277365/224482941-5449b779-62c9-44f7-8f7e-e2b970feca79.png)
 
+<br />
+
+=> 다시 2번 오류 발생
+- https://www.typescriptlang.org/docs/handbook/esm-node.html
+- import 사용 시 ts 파일도 .js 를 명시해야한다.
+- 하지만 너무도 이상하기 때문에
+- ts-node discussion 에서 방법을 발견
+https://github.com/TypeStrong/ts-node/discussions/1781
+- "experimentalSpecifierResolution": "node"를 설정에 추가하여 해결
+![image](https://user-images.githubusercontent.com/97277365/224518199-eb52f917-cefc-470b-b795-2f8769d1842c.png)
+
+<br />
+
+=> ts-node실행은 되지만 컴파일 시 ./dist/index 에서 파일을 찾지 못하는 에러 발생
+- tsconfig 모듈설정에 cjs 추가하여 컴파일시 cjs 방식으로 바꾸어줌
+- package.json에서 module 제거하여 컴파일 후에는 cjs방식으로 실행
+- 결과적으로 build 후에는 cjs방식 전에는 ts-node로 esm방식으로 코드가 실행된다.
 
