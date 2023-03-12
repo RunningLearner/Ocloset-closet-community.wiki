@@ -44,3 +44,9 @@ checkInterface(myClassInstance); // throws error
 checkInterface(myObjectInstance); // no error
 ```
 
+<br>
+
+## 2. CJS vs ESM?
+###### from ts-node documentaions
+![image](https://user-images.githubusercontent.com/97277365/224519739-da7d4962-ca93-429e-aacf-21ff43dc18b2.png)
+
