@@ -53,3 +53,18 @@ https://github.com/TypeStrong/ts-node/discussions/1781
 - package.json에서 module 제거하여 컴파일 후에는 cjs방식으로 실행
 - 결과적으로 build 후에는 cjs방식 전에는 ts-node로 esm방식으로 코드가 실행된다.
 
+<br />
+
+=> 하지만 esm을 포기할 수 없었다.
+- tsconfig "module": "ESNext" 와"ts-node": {
+    "esm": true,
+    "experimentalSpecifierResolution": "node"
+  } 추가
+- package.json에 "type": "module", 추가
+- ts-node로 실행시 esm사용 성공, 컴파일 시 esm 방식으로 js파일을 만듬
+- 컴파일 된 sever.ts를 실행할 때 node --experimental-specifier-resolution=node ./dist/server.js 사용
+- esm 방식으로 파일을 실행!
+- 단 지금 노드 버전이 18.x 라서 사용이 가능하다
+- 19.x 에서는 --experimental-specifier-resolution=node 가 없어졌다.
+![image](https://user-images.githubusercontent.com/97277365/224520984-cabbef3f-bb79-4481-8c07-2464fd7b0ac6.png)
+- 이런식으로 커스텀 로더를 만들어 사용하는 방법도 있다...
